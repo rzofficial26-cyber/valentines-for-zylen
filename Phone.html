@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Baby ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+body {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #ffb6d9, #ff4da6);
+  color: white;
+  padding: 20px;
+  overflow-x: hidden;
+}
+
+.wrapper {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.card {
+  background: rgba(255,255,255,0.15);
+  backdrop-filter: blur(15px);
+  padding: 35px 25px;
+  border-radius: 25px;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+  max-width: 420px;
+  width: 100%;
+  text-align: center;
+}
+
+h1 {
+  font-family: 'Great Vibes', cursive;
+  font-size: 2.8rem;
+  margin-bottom: 15px;
+}
+
+p {
+  font-size: 1rem;
+  line-height: 1.6;
+  margin-bottom: 20px;
+}
+
+button {
+  padding: 12px 25px;
+  border: none;
+  border-radius: 30px;
+  background: white;
+  color: #ff4da6;
+  font-weight: 600;
+  cursor: pointer;
+  margin: 8px;
+  transition: 0.3s;
+}
+
+button:active {
+  transform: scale(0.95);
+}
+
+/* iPhone SAFE animation method */
+.hidden-message {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.8s ease;
+}
+
+/* Floating hearts */
+.heart {
+  position: fixed;
+  bottom: -20px;
+  font-size: 18px;
+  animation: floatUp 8s linear infinite;
+  opacity: 0.7;
+  pointer-events: none;
+}
+
+@keyframes floatUp {
+  0% { transform: translateY(0); opacity: 0.8; }
+  100% { transform: translateY(-110vh); opacity: 0; }
+}
+
+@media (max-width: 480px) {
+  h1 { font-size: 2.2rem; }
+  p { font-size: 0.95rem; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="wrapper">
+<div class="card">
+
+<h1>For My Beautiful Baby ❤️</h1>
+<p>I'm always happy with you. Happy Valentine's Day.</p>
+
+<button onclick="showMessage('message1')">Open My Heart 💌</button>
+<button onclick="showMessage('message2')">Another Message 💖</button>
+
+<div class="hidden-message" id="message1">
+<p>
+Hi Baby. I just want you to know how much I truly love you.
+Thank you for your love, patience, and understanding.
+I promise to always support you, believe in you,
+and stand beside you no matter what.
+More months, more years, more long rides,
+and more travels together.
+Forever and always, I love you so much. ❤️
+</p>
+</div>
+
+<div class="hidden-message" id="message2">
+<p>
+Even though we’re not together today,
+please know I love you so so much.
+Take care of yourself always.
+We’ll celebrate properly next week when I see you.
+God bless you always, my love. ❤️
+</p>
+</div>
+
+</div>
+</div>
+
+<script>
+function showMessage(id) {
+  const msg1 = document.getElementById("message1");
+  const msg2 = document.getElementById("message2");
+
+  msg1.style.maxHeight = null;
+  msg2.style.maxHeight = null;
+
+  const selected = document.getElementById(id);
+  selected.style.maxHeight = selected.scrollHeight + "px";
+}
+
+/* Floating hearts */
+function createHeart() {
+  const heart = document.createElement("div");
+  heart.classList.add("heart");
+  heart.innerHTML = "❤️";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.fontSize = (Math.random() * 10 + 14) + "px";
+  heart.style.animationDuration = (Math.random() * 3 + 5) + "s";
+  document.body.appendChild(heart);
+
+  setTimeout(() => {
+    heart.remove();
+  }, 8000);
+}
+
+setInterval(createHeart, 400);
+</script>
+
+</body>
+</html>
